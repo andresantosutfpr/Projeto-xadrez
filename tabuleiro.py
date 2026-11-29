@@ -1,4 +1,8 @@
 from pecas_linha import caminho_livre
+from turno import (controlar_turno, trocar_turno)
+turno = "brancas"
+b_roque_c_l = [True, True] #roque curto e longo das brancas
+p_roque_c_l = [True, True] #roque curto e longo das pretas
 
 def criar_tabuleiro():
     """Cria um tabuleiro 8x8 com as peças nas posições iniciais."""
@@ -57,17 +61,41 @@ def mover_peca(tabuleiro, origem, destino):
         print("Não existe peça na posição de origem!")
         return False
 
+    if not controlar_turno(tabuleiro, linha_origem, coluna_origem, turno):
+        print(f"Não é a vez das peças {turno}!")
+        return False
+
     # Guarda a peça e a cor da casa de origem
     peca = tabuleiro[linha_origem][coluna_origem]
     casa_origem = "□" if (linha_origem + coluna_origem) % 2 == 0 else "■"
 
-    if caminho_livre(linha_origem, coluna_origem, linha_destino, coluna_destino, peca, tabuleiro):
+    if caminho_livre(linha_origem, coluna_origem, linha_destino, coluna_destino, peca, tabuleiro, b_roque_c_l, p_roque_c_l):
         # Move a peça
         tabuleiro[linha_destino][coluna_destino] = peca
         tabuleiro[linha_origem][coluna_origem] = casa_origem
 
         print("Peça movida com sucesso!")
+        turno = trocar_turno(turno)
+
+        # Verifica se o roque curto e longo ainda podem ser efetuados
+        if peca == "♚":
+            b_roque_c_l[0] = False
+            b_roque_c_l[1] = False
+        elif peca == "♜":
+            if coluna_origem == 0:
+                b_roque_c_l[1] = False
+            elif coluna_origem == 7:
+                b_roque_c_l[0] = False
+        elif peca == "♔":
+            p_roque_c_l[0] = False
+            p_roque_c_l[1] = False
+        elif peca == "♖":
+            if coluna_origem == 0:
+                p_roque_c_l[1] = False
+            elif coluna_origem == 7:
+                p_roque_c_l[0] = False
         return True
+    return False
 
 
 # Programa principal
