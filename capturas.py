@@ -167,6 +167,8 @@ def capturar_peca(tabuleiro, origem, destino):
 
     return True
 
+'''
+        Testes das minhas peças e funções:
 
 if __name__ == "__main__":
     from tabuleiro import criar_tabuleiro, mostrar_tabuleiro
@@ -207,6 +209,8 @@ if __name__ == "__main__":
     mostrar_tabuleiro(tabuleiro)
     print(capturar_peca(tabuleiro, (4,4), (6,5)))      # True
     mostrar_tabuleiro(tabuleiro)
+    
 
     # captura recusada não altera o tabuleiro
     print(capturar_peca(tabuleiro, (7,0), (6,0)))      # False (peça branca em (6,0))
+    '''
