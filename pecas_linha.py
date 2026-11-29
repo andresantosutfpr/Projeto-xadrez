@@ -2,7 +2,7 @@
 
 Notes
 -----
-Esse modulo foi criado pelo Luiz Gustavo(Github: Surslide) 
+Esse modulo foi criado pelo Luiz Gustavo(Github: Surslide), exceto a função do movimento do peão que foi criado pelo André 
 O código prioriza legibilidade em vez de otimização, devido à natureza do projeto que não processa muitos dados.
 
 See Also
@@ -202,16 +202,16 @@ def _movimento_peao(linha_origem : int, coluna_origem : int, linha_destino : int
     elif peca in ["♟"] and linha_origem == 1 and dif_linha == 2 and dif_coluna == 0 and (destino in _PERMITIDOS and meio in _PERMITIDOS):
         return True
     #Captura
-    elif peca in ["♙"] and dif_linha == -1 and dif_coluna == 1 and (destino in _pretas):
+    elif peca in ["♙"] and dif_linha == -1 and dif_coluna == 1 and (destino in _brancas):
         return True
-    elif peca in ["♟"] and dif_linha == 1 and dif_coluna == 1 and (destino in _brancas):
+    elif peca in ["♟"] and dif_linha == 1 and dif_coluna == 1 and (destino in _pretas):
         return True
     else:
         return False
     
 """/////////////////////////////////////////////////////// FIM da Parte do André ///////////////////////////////////////////////////////"""
 
-def caminho_livre(linha_origem : int, coluna_origem : int, linha_destino : int, coluna_destino : int, peca : str, tabuleiro : list[list[str]]) -> bool:
+def caminho_livre(linha_origem : int, coluna_origem : int, linha_destino : int, coluna_destino : int, peca : str, tabuleiro : list[list[str]], b_roque_c_l : list[bool], p_roque_c_l : list[bool]) -> bool:
     """Verifica se a peça mover da origem ao destino é um movimento válido.
     
     Essa função deve impedir que Torres, Bispos, Damas e Peões atravessem peças.
@@ -230,6 +230,10 @@ def caminho_livre(linha_origem : int, coluna_origem : int, linha_destino : int, 
         Peça que será verificada se o movimento é válido.
     tabuleiro : list[list[str]]
         Tabuleiro onde será verificado se movimento é válido.
+    b_roque_c_l : list[bool]
+        Lista que dita respectivamente se roque curto e longo das brancas é permitido
+    p_roque_c_l : list[bool]
+        Lista que dita respectivamente se roque curto e longo das pretas é permitido
     
     Returns
     -------
@@ -256,7 +260,7 @@ def caminho_livre(linha_origem : int, coluna_origem : int, linha_destino : int, 
     elif peca in ["♞", "♘"]:
         return movimento_cavalo((linha_origem, coluna_origem), (linha_destino, coluna_destino))
     elif peca in ["♚", "♔"]:
-        return movimento_rei((linha_origem, coluna_origem), (linha_destino, coluna_destino))
+        return movimento_rei((linha_origem, coluna_origem), (linha_destino, coluna_destino), b_roque_c_l, p_roque_c_l)
     elif peca in ["♟", "♙"]:
         return _movimento_peao(linha_origem, coluna_origem, linha_destino, coluna_destino, peca, tabuleiro)
     return False
