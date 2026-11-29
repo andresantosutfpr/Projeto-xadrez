@@ -1,6 +1,7 @@
 from pecas_linha import caminho_livre
 from turno import (controlar_turno, trocar_turno)
 turno = "brancas"
+jogo_ativo = True
 b_roque_c_l = [True, True] #roque curto e longo das brancas
 p_roque_c_l = [True, True] #roque curto e longo das pretas
 
@@ -49,6 +50,10 @@ def mover_peca(tabuleiro, origem, destino):
     linha_origem, coluna_origem = origem
     linha_destino, coluna_destino = destino
 
+    if not jogo_ativo:
+        print("A partida já foi finalizada!")
+        return False
+    
     if not posicao_valida(linha_origem, coluna_origem):
         print("Posição de origem inválida!")
         return False
@@ -70,6 +75,8 @@ def mover_peca(tabuleiro, origem, destino):
     casa_origem = "□" if (linha_origem + coluna_origem) % 2 == 0 else "■"
 
     if caminho_livre(linha_origem, coluna_origem, linha_destino, coluna_destino, peca, tabuleiro, b_roque_c_l, p_roque_c_l):
+        peca_capturada = tabuleiro[linha_destino][coluna_destino]
+
         # Move a peça
         tabuleiro[linha_destino][coluna_destino] = peca
         tabuleiro[linha_origem][coluna_origem] = casa_origem
@@ -77,6 +84,17 @@ def mover_peca(tabuleiro, origem, destino):
         print("Peça movida com sucesso!")
         turno = trocar_turno(turno)
 
+        # Verifica se algum rei foi capturado
+        if peca_capturada == "♚":
+            print("As brancas venceram!")
+            jogo_ativo = False
+            return True
+        
+        elif peca_capturada == "♔":
+            print("As pretas venceram!")
+            jogo_ativo = False
+            return True
+        
         # Verifica se o roque curto e longo ainda podem ser efetuados
         if peca == "♚":
             b_roque_c_l[0] = False
