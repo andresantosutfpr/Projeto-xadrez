@@ -202,9 +202,9 @@ def _movimento_peao(linha_origem : int, coluna_origem : int, linha_destino : int
     elif peca in ["♟"] and linha_origem == 1 and dif_linha == 2 and dif_coluna == 0 and (destino in _PERMITIDOS and meio in _PERMITIDOS):
         return True
     #Captura
-    elif peca in ["♙"] and dif_linha == -1 and dif_coluna == 1 and (destino in _brancas):
+    elif peca in ["♙"] and dif_linha == -1 and dif_coluna == 1 and (destino in _pretas):
         return True
-    elif peca in ["♟"] and dif_linha == 1 and dif_coluna == 1 and (destino in _pretas):
+    elif peca in ["♟"] and dif_linha == 1 and dif_coluna == 1 and (destino in _brancas):
         return True
     else:
         return False
