@@ -62,21 +62,6 @@ python testes.py      # executa os testes automatizados
 python tabuleiro.py   # mostra apenas o tabuleiro inicial
 ```
 
-Exemplo de uso em um script:
-
-```python
-from tabuleiro import criar_tabuleiro, mostrar_tabuleiro, mover_peca
-
-tabuleiro = criar_tabuleiro()
-
-mover_peca(tabuleiro, (6, 4), (4, 4))   # brancas: e2 -> e4
-mover_peca(tabuleiro, (1, 4), (3, 4))   # pretas:  e7 -> e5
-mover_peca(tabuleiro, (1, 3), (2, 3))   # inválido: é a vez das brancas, e essa peça é preta
-mostrar_tabuleiro(tabuleiro)
-```
-
-O `mover_peca` já valida a jogada e troca o turno sozinho. Quem chama não precisa chamar `trocar_turno`.
-
 ## Módulos
 
 ### `tabuleiro.py`
