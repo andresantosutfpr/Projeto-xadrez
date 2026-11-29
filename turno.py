@@ -45,7 +45,7 @@ def controlar_turno(tabuleiro : list[list[str]],linha_origem : int, coluna_orige
     """
     peca = tabuleiro[linha_origem][coluna_origem]
     if (peca not in _PERMITIDOS):
-        if (peca in ["♟","♜","♞","♝","♛","♚"] and turno == "brancas") or (peca in ["♙","♖","♘","♗","♕","♔"] and turno == "pretas"):
+        if (peca in ["♙","♖","♘","♗","♕","♔"] and turno == "brancas") or (peca in ["♟","♜","♞","♝","♛","♚"] and turno == "pretas"):
             return True
         else:
             return False
