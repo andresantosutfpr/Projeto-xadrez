@@ -1,7 +1,7 @@
 def movimento_rei(origem, destino, b_roque_c_l, p_roque_c_l): 
     """
     Verifica se o movimento do rei se válido.
-    Parämetros: origem (tuple), destino (tuple), b_roque_c_l (list), p_roque_c_l (list)
+    Parämetros: origem (list), destino (list), b_roque_c_l (list), p_roque_c_l (list)
     retorna: bool
     """
     # movimento normal
@@ -30,16 +30,16 @@ def movimento_rei(origem, destino, b_roque_c_l, p_roque_c_l):
 
 
 if __name__ == "__main__":
-    print(movimento_rei((4,4), (5,5)))
-    print(movimento_rei((4,4), (6,4)))
-    print(movimento_rei((4,4), (4,4)))
+    print(movimento_rei([4,4], [5,5]))
+    print(movimento_rei([4,4], [6,4]))
+    print(movimento_rei([4,4], [4,4]))
 
 
 
 def movimento_cavalo(origem, destino):
     """
     Verifica se o movimento do cavalo é válido.
-    Parâmetros: origem (tuple), destino (tuple)
+    Parâmetros: origem (list), destino (list)
     Retorna: bool
     """
     dif_linha = abs(destino[0] - origem[0])
@@ -51,7 +51,7 @@ def movimento_cavalo(origem, destino):
         return False
 
 if __name__ == "__main__":
-    print(movimento_cavalo((4,4), (6,5)))
-    print(movimento_cavalo((4,4), (5,6)))
-    print(movimento_cavalo((4,4), (4,4)))
-    print(movimento_cavalo((4,7), (4,8)))
+    print(movimento_cavalo([4,4], [6,5]))
+    print(movimento_cavalo([4,4], [5,6]))
+    print(movimento_cavalo([4,4], [4,4]))
+    print(movimento_cavalo([4,7], [4,8]))
