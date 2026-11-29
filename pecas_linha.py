@@ -258,9 +258,9 @@ def caminho_livre(linha_origem : int, coluna_origem : int, linha_destino : int, 
     elif peca in ["♛", "♕"]:
         return _movimento_dama(linha_origem, coluna_origem, linha_destino, coluna_destino, tabuleiro)
     elif peca in ["♞", "♘"]:
-        return movimento_cavalo((linha_origem, coluna_origem), (linha_destino, coluna_destino))
+        return movimento_cavalo([linha_origem, coluna_origem], [linha_destino, coluna_destino])
     elif peca in ["♚", "♔"]:
-        return movimento_rei((linha_origem, coluna_origem), (linha_destino, coluna_destino), b_roque_c_l, p_roque_c_l)
+        return movimento_rei([linha_origem, coluna_origem], [linha_destino, coluna_destino], b_roque_c_l, p_roque_c_l)
     elif peca in ["♟", "♙"]:
         return _movimento_peao(linha_origem, coluna_origem, linha_destino, coluna_destino, peca, tabuleiro)
     return False
