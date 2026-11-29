@@ -1,5 +1,6 @@
 from pecas_linha import caminho_livre
 from turno import (controlar_turno, trocar_turno)
+from capturas import mesma_cor
 turno = "brancas"
 jogo_ativo = True
 b_roque_c_l = [True, True] #roque curto e longo das brancas
@@ -73,6 +74,12 @@ def mover_peca(tabuleiro, origem, destino):
     # Guarda a peça e a cor da casa de origem
     peca = tabuleiro[linha_origem][coluna_origem]
     casa_origem = "□" if (linha_origem + coluna_origem) % 2 == 0 else "■"
+
+    # impede capturar peça da mesma cor (usa a mesma_cor do capturas.py)
+    peca_destino = tabuleiro[linha_destino][coluna_destino]
+    if mesma_cor(peca, peca_destino):
+        print("Não pode capturar peça da mesma cor!")
+        return False
 
     if caminho_livre(linha_origem, coluna_origem, linha_destino, coluna_destino, peca, tabuleiro, b_roque_c_l, p_roque_c_l):
         peca_capturada = tabuleiro[linha_destino][coluna_destino]
