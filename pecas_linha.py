@@ -17,8 +17,8 @@ __all__ = ["caminho_livre"]
 
 _PERMITIDOS = ["■", "□"] #constante global, hash set seria uma melhor pratica
 
-_pretas = ["♟","♜","♞","♝","♛","♚"] #Provisório até o Danilo criar o mesmca_cor()
-_brancas = ["♙","♖","♘","♗","♕","♔"] #Provisório até o Danilo criar o mesmca_cor()
+_pretas = ["♙","♖","♘","♗","♕","♔"] #Provisório até o Danilo criar o mesmca_cor()
+_brancas = ["♟","♜","♞","♝","♛","♚"] #Provisório até o Danilo criar o mesmca_cor()
 
 def _movimento_torre(linha_origem : int, coluna_origem : int, linha_destino : int, coluna_destino : int, tabuleiro : list[list[str]]) -> bool:
     """Verifica se a torre mover da origem ao destino é um movimento válido.
