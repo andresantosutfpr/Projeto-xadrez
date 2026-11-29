@@ -3,12 +3,6 @@ Módulo do Integrante 3: peças especiais (rei e cavalo) e sistema de capturas.
 
 Funções: movimento_rei, movimento_cavalo, mesma_cor,
          captura_permitida, capturar_peca
-
-Notes
------
-Este módulo não importa o tabuleiro.py de propósito: o tabuleiro.py importa
-o pecas_linha.py, que importa este módulo. Se este módulo importasse o
-tabuleiro.py de volta, o Python daria erro de importação circular.
 """
 
 
@@ -175,7 +169,6 @@ def capturar_peca(tabuleiro, origem, destino):
 
 
 if __name__ == "__main__":
-    # O tabuleiro só é importado aqui, para os testes (evita import circular).
     from tabuleiro import criar_tabuleiro, mostrar_tabuleiro
 
     # --- testes do rei (exemplo do professor: só origem e destino) ---
