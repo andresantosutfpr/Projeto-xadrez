@@ -150,9 +150,20 @@ tabuleiro.py ──► pecas_linha.py ──► capturas.py
 Cada seta é um `import`. As dependências vão sempre em um sentido, sem importação circular, e `capturas.py` e `turno.py` não importam nenhum outro módulo do projeto.
 
 ## Testes
-
-> Em Desenvolvimento
-
+ 
+Os testes ficam em `testes.py` e usam apenas funções do próprio projeto. Cada teste monta uma situação, chama uma função e compara o resultado com o esperado, mostrando `OK` ou `FALHOU` na tela. No final, o programa informa quantas verificações passaram. Eles cobrem:
+ 
+- **Todas as peças:** movimentos válidos e inválidos de torre, bispo, dama, cavalo, rei e peão, nas duas cores.
+- **Capturas:** captura de peças adversárias, atualização do tabuleiro, captura do peão (diagonal, e nunca para frente ou para trás) e recusa de captura da mesma cor.
+- **Obstruções:** torre, bispo, dama e peão sem atravessar peças.
+- **Turnos:** peça da vez, peça do adversário, casa vazia, sequência de trocas e erro para turno inválido.
+- **Movimentos inválidos:** casa de origem vazia, posições fora do tabuleiro e jogadas que não devem alterar o tabuleiro.
+Cada teste cria o seu próprio tabuleiro, então um teste nunca depende do resultado de outro. Para executar:
+ 
+```
+python testes.py
+```
+ 
 ## Decisões de design
 
 - **Peão em `pecas_linha.py`:** o professor autorizou reunir todas as peças nesse módulo, então o movimento do peão fica ali, atrás do `caminho_livre`.
