@@ -33,15 +33,15 @@ def verificar(resultados, descricao, obtido, esperado):
 
 
 def tabuleiro_vazio():
-    """Cria um tabuleiro 8x8 sem peças, só com as casas □ e ■."""
+    """Cria um tabuleiro 8x8 sem peças, só com as casas ⬜ e ⬛."""
     tabuleiro = []
     for linha in range(8):
         nova_linha = []
         for coluna in range(8):
             if (linha + coluna) % 2 == 0:
-                nova_linha.append("□")
+                nova_linha.append("⬜")
             else:
-                nova_linha.append("■")
+                nova_linha.append("⬛")
         tabuleiro.append(nova_linha)
     return tabuleiro
 
@@ -115,8 +115,8 @@ def testar_cavalo(resultados):
 
     # No tabuleiro inicial o cavalo está cercado de peças e mesmo assim pode sair.
     t = criar_tabuleiro()
-    verificar(resultados, "cavalo branco salta por cima das peças", valido(7, 1, 5, 2, "♘", t), True)
-    verificar(resultados, "cavalo preto salta por cima das peças", valido(0, 6, 2, 5, "♞", t), True)
+    verificar(resultados, "cavalo branco salta por cima das peças", valido(0, 1, 2, 2, "♘", t), True)
+    verificar(resultados, "cavalo preto salta por cima das peças", valido(7, 6, 5, 5, "♞", t), True)
 
 
 def testar_rei(resultados):
@@ -137,21 +137,21 @@ def testar_rei(resultados):
 def testar_peao(resultados):
     print("\nPeão")
     t = criar_tabuleiro()
-    verificar(resultados, "branco avança 1", valido(6, 0, 5, 0, "♙", t), True)
-    verificar(resultados, "preto avança 1", valido(1, 0, 2, 0, "♟", t), True)
-    verificar(resultados, "branco avança 2 na linha inicial", valido(6, 0, 4, 0, "♙", t), True)
-    verificar(resultados, "preto avança 2 na linha inicial", valido(1, 0, 3, 0, "♟", t), True)
-    verificar(resultados, "branco não anda 3 casas", valido(6, 0, 3, 0, "♙", t), False)
-    verificar(resultados, "preto não anda 3 casas", valido(1, 0, 4, 0, "♟", t), False)
-    verificar(resultados, "branco não anda na diagonal sem captura", valido(6, 0, 5, 1, "♙", t), False)
+    verificar(resultados, "branco avança 1", valido(1, 0, 2, 0, "♙", t), True)
+    verificar(resultados, "preto avança 1", valido(6, 0, 5, 0, "♟", t), True)
+    verificar(resultados, "branco avança 2 na linha inicial", valido(1, 0, 3, 0, "♙", t), True)
+    verificar(resultados, "preto avança 2 na linha inicial", valido(6, 0, 4, 0, "♟", t), True)
+    verificar(resultados, "branco não anda 3 casas", valido(1, 0, 4, 0, "♙", t), False)
+    verificar(resultados, "preto não anda 3 casas", valido(6, 0, 3, 0, "♟", t), False)
+    verificar(resultados, "branco não anda na diagonal sem captura", valido(1, 0, 2, 1, "♙", t), False)
 
     t = tabuleiro_vazio()
-    t[5][0] = "♙"
-    t[2][0] = "♟"
-    verificar(resultados, "branco que já saiu não avança 2", valido(5, 0, 3, 0, "♙", t), False)
-    verificar(resultados, "preto que já saiu não avança 2", valido(2, 0, 4, 0, "♟", t), False)
-    verificar(resultados, "branco não anda para trás", valido(5, 0, 6, 0, "♙", t), False)
-    verificar(resultados, "preto não anda para trás", valido(2, 0, 1, 0, "♟", t), False)
+    t[2][0] = "♙"
+    t[5][0] = "♟"
+    verificar(resultados, "branco que já saiu não avança 2", valido(2, 0, 4, 0, "♙", t), False)
+    verificar(resultados, "preto que já saiu não avança 2", valido(5, 0, 3, 0, "♟", t), False)
+    verificar(resultados, "branco não anda para trás", valido(2, 0, 1, 0, "♙", t), False)
+    verificar(resultados, "preto não anda para trás", valido(5, 0, 6, 0, "♟", t), False)
 
 
 # ---------------------------------------------------------------------------
@@ -164,8 +164,8 @@ def testar_mesma_cor(resultados):
     verificar(resultados, "duas pretas", mesma_cor("♟", "♜"), True)
     verificar(resultados, "branca e preta", mesma_cor("♖", "♜"), False)
     verificar(resultados, "preta e branca", mesma_cor("♟", "♙"), False)
-    verificar(resultados, "peça e casa vazia", mesma_cor("♖", "□"), False)
-    verificar(resultados, "duas casas vazias", mesma_cor("□", "■"), False)
+    verificar(resultados, "peça e casa vazia", mesma_cor("♖", "⬜"), False)
+    verificar(resultados, "duas casas vazias", mesma_cor("⬜", "⬛"), False)
 
 
 def testar_capturas(resultados):
@@ -180,7 +180,7 @@ def testar_capturas(resultados):
     t[4][5] = "♘"
     verificar(resultados, "não permite capturar peça da mesma cor", captura_permitida(t, (4, 0), (4, 5)), False)
 
-    t[4][5] = "□"
+    t[4][5] = "⬜"
     verificar(resultados, "casa vazia não é captura", captura_permitida(t, (4, 0), (4, 5)), False)
 
     verificar(resultados, "origem vazia não captura", captura_permitida(t, (3, 3), (4, 0)), False)
@@ -192,7 +192,7 @@ def testar_capturas(resultados):
     t[4][5] = "♟"
     verificar(resultados, "torre captura peça preta", capturar_peca(t, (4, 0), (4, 5)), True)
     verificar(resultados, "a torre ocupa a casa capturada", t[4][5], "♖")
-    verificar(resultados, "a casa de origem fica vazia", t[4][0] in ["□", "■"], True)
+    verificar(resultados, "a casa de origem fica vazia", t[4][0] in ["⬜", "⬛"], True)
 
     t = tabuleiro_vazio()
     t[4][4] = "♝"
@@ -210,42 +210,42 @@ def testar_capturas(resultados):
 
     # captura do peão (na diagonal)
     t = tabuleiro_vazio()
-    t[5][1] = "♙"
-    t[4][2] = "♟"
-    t[4][0] = "♞"
-    verificar(resultados, "peão branco captura na diagonal direita", valido(5, 1, 4, 2, "♙", t), True)
-    verificar(resultados, "peão branco captura na diagonal esquerda", valido(5, 1, 4, 0, "♙", t), True)
+    t[2][1] = "♙"
+    t[3][2] = "♟"
+    t[3][0] = "♞"
+    verificar(resultados, "peão branco captura na diagonal direita", valido(2, 1, 3, 2, "♙", t), True)
+    verificar(resultados, "peão branco captura na diagonal esquerda", valido(2, 1, 3, 0, "♙", t), True)
 
     t = tabuleiro_vazio()
-    t[2][1] = "♟"
-    t[3][2] = "♘"
-    t[3][0] = "♙"
-    verificar(resultados, "peão preto captura na diagonal direita", valido(2, 1, 3, 2, "♟", t), True)
-    verificar(resultados, "peão preto captura na diagonal esquerda", valido(2, 1, 3, 0, "♟", t), True)
-
-    t = tabuleiro_vazio()
-    t[5][1] = "♙"
+    t[5][1] = "♟"
     t[4][2] = "♘"
-    verificar(resultados, "peão branco não captura peça branca", valido(5, 1, 4, 2, "♙", t), False)
+    t[4][0] = "♙"
+    verificar(resultados, "peão preto captura na diagonal direita", valido(5, 1, 4, 2, "♟", t), True)
+    verificar(resultados, "peão preto captura na diagonal esquerda", valido(5, 1, 4, 0, "♟", t), True)
 
     t = tabuleiro_vazio()
-    t[2][1] = "♟"
-    t[3][2] = "♜"
-    verificar(resultados, "peão preto não captura peça preta", valido(2, 1, 3, 2, "♟", t), False)
+    t[2][1] = "♙"
+    t[3][2] = "♘"
+    verificar(resultados, "peão branco não captura peça branca", valido(2, 1, 3, 2, "♙", t), False)
 
     t = tabuleiro_vazio()
-    t[5][1] = "♙"
-    verificar(resultados, "peão não anda na diagonal com a casa vazia", valido(5, 1, 4, 2, "♙", t), False)
+    t[5][1] = "♟"
+    t[4][2] = "♜"
+    verificar(resultados, "peão preto não captura peça preta", valido(5, 1, 4, 2, "♟", t), False)
 
     t = tabuleiro_vazio()
-    t[5][1] = "♙"
-    t[4][1] = "♟"
-    verificar(resultados, "peão não captura para frente", valido(5, 1, 4, 1, "♙", t), False)
+    t[2][1] = "♙"
+    verificar(resultados, "peão não anda na diagonal com a casa vazia", valido(2, 1, 3, 2, "♙", t), False)
 
     t = tabuleiro_vazio()
-    t[5][1] = "♙"
-    t[6][2] = "♟"
-    verificar(resultados, "peão não captura para trás", valido(5, 1, 6, 2, "♙", t), False)
+    t[2][1] = "♙"
+    t[3][1] = "♟"
+    verificar(resultados, "peão não captura para frente", valido(2, 1, 3, 1, "♙", t), False)
+
+    t = tabuleiro_vazio()
+    t[2][1] = "♙"
+    t[1][2] = "♟"
+    verificar(resultados, "peão não captura para trás", valido(2, 1, 1, 2, "♙", t), False)
 
 
 # ---------------------------------------------------------------------------
@@ -279,18 +279,18 @@ def testar_obstrucoes(resultados):
     verificar(resultados, "dama não atravessa peça na diagonal", valido(4, 4, 0, 0, "♕", t), False)
 
     t = criar_tabuleiro()
-    verificar(resultados, "torre inicial está bloqueada", valido(7, 0, 4, 0, "♖", t), False)
-    verificar(resultados, "bispo inicial está bloqueado", valido(7, 2, 5, 4, "♗", t), False)
-    verificar(resultados, "dama inicial está bloqueada", valido(7, 3, 4, 3, "♕", t), False)
+    verificar(resultados, "torre inicial está bloqueada", valido(0, 0, 3, 0, "♖", t), False)
+    verificar(resultados, "bispo inicial está bloqueado", valido(0, 2, 2, 4, "♗", t), False)
+    verificar(resultados, "dama inicial está bloqueada", valido(0, 3, 3, 3, "♕", t), False)
 
     t = criar_tabuleiro()
-    t[5][0] = "♟"
-    verificar(resultados, "peão não pula peça na casa do meio", valido(6, 0, 4, 0, "♙", t), False)
-    verificar(resultados, "peão não anda para cima de peça (1 casa)", valido(6, 0, 5, 0, "♙", t), False)
+    t[2][0] = "♟"
+    verificar(resultados, "peão não pula peça na casa do meio", valido(1, 0, 3, 0, "♙", t), False)
+    verificar(resultados, "peão não anda para cima de peça (1 casa)", valido(1, 0, 2, 0, "♙", t), False)
 
     t = criar_tabuleiro()
-    t[4][0] = "♟"
-    verificar(resultados, "peão não anda para cima de peça (2 casas)", valido(6, 0, 4, 0, "♙", t), False)
+    t[3][0] = "♟"
+    verificar(resultados, "peão não anda para cima de peça (2 casas)", valido(1, 0, 3, 0, "♙", t), False)
 
 
 # ---------------------------------------------------------------------------
@@ -300,14 +300,14 @@ def testar_obstrucoes(resultados):
 def testar_turnos(resultados):
     print("\nTurnos")
     t = criar_tabuleiro()
-    verificar(resultados, "brancas jogam com peão branco", controlar_turno(t, 6, 0, "brancas"), True)
-    verificar(resultados, "brancas jogam com rei branco", controlar_turno(t, 7, 4, "brancas"), True)
-    verificar(resultados, "pretas jogam com peão preto", controlar_turno(t, 1, 0, "pretas"), True)
-    verificar(resultados, "pretas jogam com dama preta", controlar_turno(t, 0, 3, "pretas"), True)
-    verificar(resultados, "brancas não jogam com peça preta", controlar_turno(t, 1, 0, "brancas"), False)
-    verificar(resultados, "pretas não jogam com peça branca", controlar_turno(t, 6, 0, "pretas"), False)
-    verificar(resultados, "casa vazia na vez das brancas", controlar_turno(t, 3, 3, "brancas"), False)
-    verificar(resultados, "casa vazia na vez das pretas", controlar_turno(t, 3, 3, "pretas"), False)
+    verificar(resultados, "brancas jogam com peão branco", controlar_turno(t, 1, 0, "brancas"), True)
+    verificar(resultados, "brancas jogam com rei branco", controlar_turno(t, 0, 4, "brancas"), True)
+    verificar(resultados, "pretas jogam com peão preto", controlar_turno(t, 6, 0, "pretas"), True)
+    verificar(resultados, "pretas jogam com dama preta", controlar_turno(t, 7, 3, "pretas"), True)
+    verificar(resultados, "brancas não jogam com peça preta", controlar_turno(t, 6, 0, "brancas"), False)
+    verificar(resultados, "pretas não jogam com peça branca", controlar_turno(t, 1, 0, "pretas"), False)
+    verificar(resultados, "casa vazia na vez das brancas", controlar_turno(t, 4, 3, "brancas"), False)
+    verificar(resultados, "casa vazia na vez das pretas", controlar_turno(t, 4, 3, "pretas"), False)
 
     verificar(resultados, "trocar_turno de brancas", trocar_turno("brancas"), "pretas")
     verificar(resultados, "trocar_turno de pretas", trocar_turno("pretas"), "brancas")
@@ -337,11 +337,11 @@ def testar_turno_invalido(resultados):
 def testar_movimentos_invalidos(resultados):
     print("\nMovimentos inválidos")
 
-    verificar(resultados, "posição (0, 0) é válida", posicao_valida(0, 0), True)
-    verificar(resultados, "posição (7, 7) é válida", posicao_valida(7, 7), True)
-    verificar(resultados, "linha negativa é inválida", posicao_valida(-1, 0), False)
-    verificar(resultados, "coluna 8 é inválida", posicao_valida(0, 8), False)
-    verificar(resultados, "posição (8, 8) é inválida", posicao_valida(8, 8), False)
+    verificar(resultados, "posição (1, 1) é válida", posicao_valida(1, 1), True)
+    verificar(resultados, "posição (8, 8) é válida", posicao_valida(8, 8), True)
+    verificar(resultados, "linha 0 é inválida", posicao_valida(0, 1), False)
+    verificar(resultados, "coluna 9 é inválida", posicao_valida(1, 9), False)
+    verificar(resultados, "posição (9, 9) é inválida", posicao_valida(9, 9), False)
 
     t = tabuleiro_vazio()
     t[4][4] = "♖"
@@ -357,7 +357,7 @@ def testar_movimentos_invalidos(resultados):
 
     t = tabuleiro_vazio()
     verificar(resultados, "peça desconhecida é recusada", valido(4, 4, 5, 4, "X", t), False)
-    verificar(resultados, "casa vazia como peça é recusada", valido(4, 4, 5, 4, "□", t), False)
+    verificar(resultados, "casa vazia como peça é recusada", valido(4, 4, 5, 4, "⬜", t), False)
 
 
 # ---------------------------------------------------------------------------
