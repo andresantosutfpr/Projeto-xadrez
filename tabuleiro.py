@@ -48,6 +48,7 @@ def posicao_valida(linha, coluna):
 def mover_peca(tabuleiro, origem, destino):
     """Move uma peça de uma posição para outra."""
 
+    global jogo_ativo, turno
     linha_origem, coluna_origem = origem
     linha_destino, coluna_destino = destino
 
