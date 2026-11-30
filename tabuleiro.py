@@ -15,14 +15,15 @@ See Also
     criar_tabuleiro: Cria o tabuleiro na posição inicial.
     mostrar_tabuleiro: Exibe o tabuleiro no terminal.
     posicao_valida: Verifica se uma posição está dentro dos limites.
-    eh_peca_branca: Verifica se uma casa contém peça branca.
-    eh_peca_preta: Verifica se uma casa contém peça preta.
+    finalizar_jogo: Procedimento que finaliza a partida atual.
+    reiniciar_jogo: Reinicia o jogo ao estado inicial.
     mover_peca: Move uma peça de uma casa para outra.
 """
 
 from pecas_linha import caminho_livre
 from turno import (controlar_turno, trocar_turno)
 from capturas import mesma_cor
+__all__ = ["criar_tabuleiro", "mostrar_tabuleiro", "reiniciar_jogo", "mover_peca", "posicao_valida"]
 turno = "brancas"
 jogo_ativo = True
 b_roque_c_l = [True, True] #roque curto e longo das brancas
@@ -101,6 +102,75 @@ def posicao_valida(linha: int, coluna: int) -> bool:
     return 1 <= linha <= 8 and 1 <= coluna <= 8
 
 
+def finalizar_jogo(vencedor: str) -> None:
+    """Procedimento que finaliza a partida atual.
+
+    Parameters
+    ----------
+    vencedor : str
+        Equipe responsável pela tomada do rei.
+
+    Returns
+    -------
+    None
+        Não retorna nada, porém, altera a variável de
+        jogo_ativo.
+    """
+
+    global jogo_ativo
+
+    jogo_ativo = False
+
+    print(f"As {vencedor} venceram!")
+    print("Partida finalizada!")
+
+
+def reiniciar_jogo(tabuleiro : list[list[str]] | None = None) -> list[list[str]] | None:
+    """Reinicia o jogo ao estado inicial.
+    
+    Essa função pode ser usada inserindo o argumento tabuleiro,
+    também pode ser usada sem o argumento tabuleiro, apenas
+    definindo o valor a uma variável tabuleiro.
+
+    Parameters
+    ----------
+    tabuleiro : list[list[str]] | None, optional
+        Tabuleiro que o jogo será reiniciado.
+
+    Returns
+    -------
+    list[list[str]] | None
+        Retorna um novo tabuleiro se nenhum argumento for inserido,
+        senão, modifica o tabuleiro recebido e retorna None
+
+    Examples
+    --------
+    >>> tabuleiro = reiniciar_jogo()
+    Nova partida iniciada!
+    >>> reiniciar_jogo(tabuleiro)
+    Nova partida iniciada!
+    """
+
+    global jogo_ativo, turno, b_roque_c_l, p_roque_c_l
+
+    jogo_ativo = True
+    turno = "brancas"
+
+    b_roque_c_l = [True, True]
+    p_roque_c_l = [True, True]
+
+    novo_tabuleiro = criar_tabuleiro()
+
+    if tabuleiro is None:
+        print("\nNova partida iniciada!")
+        return novo_tabuleiro
+
+    for linha in range(8):
+        for coluna in range(8):
+            tabuleiro[linha][coluna] = novo_tabuleiro[linha][coluna]
+    print("\nNova partida iniciada!")
+
+
 def mover_peca(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: int, linha_destino: int, coluna_destino: int) -> bool:
     """Move uma peça da origem ao destino, se o movimento for permitido.
 
@@ -122,7 +192,7 @@ def mover_peca(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: int
     bool
         Retorna True se o movimento for realizado, False se for inválido.
     """
-    global jogo_ativo, turno
+    global turno
 
     if not jogo_ativo:
         print("A partida já foi finalizada!")
@@ -166,18 +236,12 @@ def mover_peca(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: int
 
     print("Peça movida com sucesso!")
 
-    turno = trocar_turno(turno)
+    # Verifica estado do jogo
+    if peca_capturada in ["♚", "♔"]:
+        finalizar_jogo(turno)
+        return True
 
-    # Verifica se algum rei foi capturado
-    if peca_capturada == "♚":
-        print("As brancas venceram!")
-        jogo_ativo = False
-        return True
-        
-    elif peca_capturada == "♔":
-        print("As pretas venceram!")
-        jogo_ativo = False
-        return True
+    turno = trocar_turno(turno)
         
     # Verifica se o roque curto e longo ainda podem ser efetuados
     if peca == "♔":
