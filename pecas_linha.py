@@ -15,7 +15,7 @@ capturas
 from capturas import (movimento_rei, movimento_cavalo)
 __all__ = ["caminho_livre"]
 
-_PERMITIDOS = ["■", "□"]  #constante global, hash set seria uma melhor pratica
+_PERMITIDOS = ["⬛", "⬜"]  #constante global, hash set seria uma melhor pratica
 
 _brancas = ["♙","♖","♘","♗","♕","♔"]
 _pretas = ["♟","♜","♞","♝","♛","♚"]
