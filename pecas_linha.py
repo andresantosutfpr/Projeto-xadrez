@@ -175,7 +175,7 @@ def _movimento_peao(linha_origem : int, coluna_origem : int, linha_destino : int
     
     Notes
     -------
-    As brancas sobem no tabuleiro (a linha diminui) e as pretas descem (a linha aumenta), então o peão nunca anda para trás.
+    As brancas sobem no tabuleiro (a linha aumenta) e as pretas descem (a linha diminui), então o peão nunca anda para trás.
 
     Movimentos válidos:
 
