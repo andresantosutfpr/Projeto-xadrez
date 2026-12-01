@@ -5,89 +5,86 @@ Funções: movimento_rei, movimento_cavalo, mesma_cor,
          captura_permitida, capturar_peca
 """
 
+from tabuleiro import posicao_valida
+from pecas_linha import (_BRANCAS, _PRETAS)
 
-def movimento_rei(origem, destino, b_roque_c_l=(False, False), p_roque_c_l=(False, False)): 
+def movimento_rei(linha_origem: int, coluna_origem: int, linha_destino: int, coluna_destino: int, b_roque_curto=False, b_roque_longo=False, p_roque_curto=False, p_roque_longo=False) -> bool:
     """
-    Verifica se o movimento do rei se válido.
-    Parämetros: origem (tuple), destino (tuple), b_roque_c_l (list), p_roque_c_l (list)
-    retorna: bool
-    """
-    # movimento normal
-    dif_linha = abs(destino[0] - origem[0])
-    dif_coluna = abs(destino[1] - origem[1])
-
-    if dif_linha <= 1 and dif_coluna <= 1 and origem != destino:
-       return True
-
-    # // parte luiz inicio //
-    # roque
-    elif dif_linha == 0:
-        if origem[0] == 0: #brancas, roque curto e longo
-            if origem[1] - destino[1] == -2 and b_roque_c_l[0]:
-                return True
-            elif origem[1] - destino[1] == 2 and b_roque_c_l[1]:
-                return True
-        elif origem[0] == 7: #pretas, roque curto e longo
-            if origem[1] - destino[1] == -2 and p_roque_c_l[0]:
-                return True
-            elif origem[1] - destino[1] == 2 and p_roque_c_l[1]:
-                return True
-    # // parte luiz fim //
-    return False
-
-
-def movimento_cavalo(origem, destino):
-    """
-    Verifica se o movimento do cavalo é válido.
-    Parâmetros: origem (tuple), destino (tuple)
-    Retorna: bool
-    """
-    dif_linha = abs(destino[0] - origem[0])
-    dif_coluna = abs(destino[1] - origem[1])
-
-    if (dif_linha == 2 and dif_coluna == 1) or (dif_linha == 1 and dif_coluna == 2):
-        return True
-    else:
-        return False
-
-
-def _cor_da_peca(peca):
-    """
-    Descobre a cor de uma peça (função auxiliar de uso interno).
+    Verifica se o movimento do rei é válido (movimento normal ou roque).
 
     Parâmetros:
-        peca (str): símbolo da peça ou da casa (ex.: "♖", "♟", "□")
-
-    Retorna:
-        str: "brancas" ou "pretas" (mesmos nomes usados no turno.py);
-             None se for casa vazia ("□" ou "■")
-    """
-    pecas_brancas = ["♖", "♘", "♗", "♕", "♔", "♙"]
-    pecas_pretas = ["♜", "♞", "♝", "♛", "♚", "♟"]
-
-    if peca in pecas_brancas:
-        return "brancas"
-    if peca in pecas_pretas:
-        return "pretas"
-    return None
-
-
-def _dentro_do_tabuleiro(posicao):
-    """
-    Verifica se uma posição está dentro do tabuleiro 8x8 (uso interno).
-    Faz a mesma checagem do posicao_valida() do tabuleiro.py, mas sem
-    importá-lo (veja a nota no topo do arquivo).
-
-    Parâmetros:
-        posicao (tuple): (linha, coluna)
+        linha_origem (int), coluna_origem (int): posição atual do rei
+        linha_destino (int), coluna_destino (int): posição desejada
+        b_roque_curto (bool), b_roque_longo (bool): brancas ainda podem fazer o roque
+        p_roque_curto (bool), p_roque_longo (bool): pretas ainda podem fazer o roque
 
     Retorna:
         bool
     """
-    return 0 <= posicao[0] < 8 and 0 <= posicao[1] < 8
+
+    dif_linha = abs(linha_destino - linha_origem)
+    dif_coluna = abs(coluna_destino - coluna_origem)
+
+    # movimento normal: uma casa em qualquer direção
+    if dif_linha <= 1 and dif_coluna <= 1 and (dif_linha != 0 or dif_coluna != 0):
+        return True
+
+    # // parte luiz inicio //
+    # roque: o rei anda duas casas na mesma linha, partindo da coluna 4
+    if dif_linha == 0 and dif_coluna == 2 and coluna_origem == 4:
+        if linha_origem == 7:  # brancas (parte de baixo do tabuleiro)
+            if coluna_destino == 6 and b_roque_curto:
+                return True
+            if coluna_destino == 2 and b_roque_longo:
+                return True
+        elif linha_origem == 0:  # pretas (parte de cima do tabuleiro)
+            if coluna_destino == 6 and p_roque_curto:
+                return True
+            if coluna_destino == 2 and p_roque_longo:
+                return True
+    # // parte luiz fim //
+
+    return False
 
 
-def mesma_cor(peca1, peca2):
+def movimento_cavalo(linha_origem: int, coluna_origem: int, linha_destino: int, coluna_destino: int) -> bool:
+    """
+    Verifica se o movimento do cavalo é válido (formato de "L").
+
+    Parâmetros:
+        linha_origem, coluna_origem (int): posição atual do cavalo
+        linha_destino, coluna_destino (int): posição desejada
+
+    Retorna:
+        bool
+    """
+
+    dif_linha = abs(linha_destino - linha_origem)
+    dif_coluna = abs(coluna_destino - coluna_origem)
+
+    return (dif_linha == 2 and dif_coluna == 1) or (dif_linha == 1 and dif_coluna == 2)
+
+
+def _cor_da_peca(peca: str) -> str | None:
+    """
+    Descobre a cor de uma peça (função auxiliar de uso interno).
+
+    Parâmetros:
+        peca (str): símbolo da peça ou da casa (ex.: "♖", "♟", "⬜")
+
+    Retorna:
+        str: "brancas" ou "pretas" (mesmos nomes usados no turno.py);
+             None se for casa vazia ("⬜" ou "⬛")
+    """
+
+    if peca in _BRANCAS:
+        return "brancas"
+    if peca in _PRETAS:
+        return "pretas"
+    return None
+
+
+def mesma_cor(peca1: str, peca2: str) -> bool:
     """
     Verifica se duas peças são da mesma cor.
 
@@ -99,32 +96,34 @@ def mesma_cor(peca1, peca2):
         bool: True se as duas são da mesma cor; False se forem de cores
               diferentes ou se alguma for uma casa vazia
     """
+
     cor1 = _cor_da_peca(peca1)
     cor2 = _cor_da_peca(peca2)
 
     return cor1 is not None and cor1 == cor2
 
 
-def captura_permitida(tabuleiro, origem, destino):
+def captura_permitida(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: int, linha_destino: int, coluna_destino: int) -> bool:
     """
     Verifica se a peça da origem pode capturar a peça do destino.
-    Só é permitido capturar peça adversária (cor diferente); destino vazio
-    não é captura (nesse caso o movimento é um deslocamento comum).
+    Só é permitido capturar peça adversária; destino vazio não é captura.
 
     Parâmetros:
         tabuleiro (list): matriz 8x8 do jogo
-        origem (tuple): (linha, coluna) da peça que captura
-        destino (tuple): (linha, coluna) da peça que seria capturada
+        linha_origem (int), coluna_origem (int): posição da peça que captura
+        linha_destino (int), coluna_destino (int): posição da peça que seria capturada
 
     Retorna:
         bool
     """
-    # posições fora do tabuleiro não são válidas
-    if not _dentro_do_tabuleiro(origem) or not _dentro_do_tabuleiro(destino):
+
+    if not posicao_valida(linha_origem, coluna_origem):
+        return False
+    if not posicao_valida(linha_destino, coluna_destino):
         return False
 
-    peca_origem = tabuleiro[origem[0]][origem[1]]
-    peca_destino = tabuleiro[destino[0]][destino[1]]
+    peca_origem = tabuleiro[linha_origem][coluna_origem]
+    peca_destino = tabuleiro[linha_destino][coluna_destino]
 
     # precisa haver uma peça na origem
     if _cor_da_peca(peca_origem) is None:
@@ -138,26 +137,23 @@ def captura_permitida(tabuleiro, origem, destino):
     return not mesma_cor(peca_origem, peca_destino)
 
 
-def capturar_peca(tabuleiro, origem, destino):
+def capturar_peca(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: int, linha_destino: int, coluna_destino: int) -> bool:
     """
     Executa a captura e atualiza o tabuleiro: a peça da origem passa para a
-    casa do destino (substituindo a peça capturada) e a origem volta a ser
-    uma casa vazia com a cor correta.
+    casa do destino e a origem volta a ser uma casa vazia com a cor correta.
 
     Parâmetros:
         tabuleiro (list): matriz 8x8 do jogo
-        origem (tuple): (linha, coluna) da peça que captura
-        destino (tuple): (linha, coluna) da peça capturada
+        linha_origem (int), coluna_origem (int): posição da peça que captura
+        linha_destino (int), coluna_destino (int): posição da peça capturada
 
     Retorna:
         bool: True se capturou; False se a captura não era permitida
               (nesse caso o tabuleiro não é alterado)
     """
-    if not captura_permitida(tabuleiro, origem, destino):
-        return False
 
-    linha_origem, coluna_origem = origem
-    linha_destino, coluna_destino = destino
+    if not captura_permitida(tabuleiro, linha_origem, coluna_origem, linha_destino, coluna_destino):
+        return False
 
     peca = tabuleiro[linha_origem][coluna_origem]
     casa_origem = "⬜" if (linha_origem + coluna_origem) % 2 == 0 else "⬛"
@@ -166,6 +162,7 @@ def capturar_peca(tabuleiro, origem, destino):
     tabuleiro[linha_origem][coluna_origem] = casa_origem
 
     return True
+
 
 '''
         Testes das minhas peças e funções:
