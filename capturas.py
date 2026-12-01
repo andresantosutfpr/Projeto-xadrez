@@ -5,8 +5,8 @@ Funções: movimento_rei, movimento_cavalo, mesma_cor,
          captura_permitida, capturar_peca
 """
 
-from tabuleiro import posicao_valida
-from pecas_linha import (_BRANCAS, _PRETAS)
+from tabuleiro import criar_tabuleiro, mostrar_tabuleiro, posicao_valida
+from pecas_linha import _BRANCAS, _PRETAS
 
 def movimento_rei(linha_origem: int, coluna_origem: int, linha_destino: int, coluna_destino: int, b_roque_curto=False, b_roque_longo=False, p_roque_curto=False, p_roque_longo=False) -> bool:
     """
@@ -163,51 +163,49 @@ def capturar_peca(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: 
 
     return True
 
-
-'''
-        Testes das minhas peças e funções:
-
+"""
+#Testes das minhas peças e funções:
 if __name__ == "__main__":
-    from tabuleiro import criar_tabuleiro, mostrar_tabuleiro
+    from tabuleiro import criar_tabuleiro, mostrar_tabuleiro, posicao_valida
+    from pecas_linha import _BRANCAS, _PRETAS
 
     # --- testes do rei (exemplo do professor: só origem e destino) ---
     print("Rei")
-    print(movimento_rei((4,4), (5,5)))  # True
-    print(movimento_rei((4,4), (6,4)))  # False
-    print(movimento_rei((4,4), (4,4)))  # False
+    print(movimento_rei(4, 4, 5, 5))  # True
+    print(movimento_rei(4, 4, 6, 4))  # False
+    print(movimento_rei(4, 4, 4, 4))  # False
+    print(movimento_rei(7, 4, 7, 6, b_roque_curto=True))   # True
+    print(movimento_rei(7, 4, 7, 6))                       # False (sem direito)
+    print(movimento_rei(0, 4, 0, 2, p_roque_longo=True))   # True
 
-    # --- testes do cavalo (exemplo do professor) ---
     print("Cavalo")
-    print(movimento_cavalo((4,4), (6,5)))  # True
-    print(movimento_cavalo((4,4), (5,6)))  # True
-    print(movimento_cavalo((4,4), (4,4)))  # False
-    print(movimento_cavalo((4,7), (4,8)))  # False
+    print(movimento_cavalo(4, 4, 6, 5))  # True
+    print(movimento_cavalo(4, 4, 5, 6))  # True
+    print(movimento_cavalo(4, 4, 4, 4))  # False
+    print(movimento_cavalo(4, 7, 4, 8))  # False
 
-    # --- testes de mesma_cor ---
     print("mesma_cor")
     print(mesma_cor("♖", "♙"))  # True: as duas são brancas
     print(mesma_cor("♖", "♜"))  # False: branca e preta
-    print(mesma_cor("♖", "□"))  # False: casa vazia
+    print(mesma_cor("♖", "⬜"))  # False: casa vazia
 
-    # --- testes de captura ---
     print("Capturas")
     tabuleiro = criar_tabuleiro()
     tabuleiro[4][4] = "♘"  # cavalo branco no meio do tabuleiro
 
-    # destino com peça da mesma cor (peão branco em (6,5)) -> não pode
-    print(captura_permitida(tabuleiro, (4,4), (6,5)))  # False
+    # destino com peão branco em (6,5) -> não pode
+    print(captura_permitida(tabuleiro, 4, 4, 6, 5))  # False
     # destino vazio -> não é captura
-    print(captura_permitida(tabuleiro, (4,4), (5,5)))  # False
+    print(captura_permitida(tabuleiro, 4, 4, 5, 5))  # False
 
-    # coloca um peão preto no destino -> captura permitida
+    # peão preto no destino -> captura permitida
     tabuleiro[6][5] = "♟"
-    print(captura_permitida(tabuleiro, (4,4), (6,5)))  # True
+    print(captura_permitida(tabuleiro, 4, 4, 6, 5))  # True
 
     mostrar_tabuleiro(tabuleiro)
-    print(capturar_peca(tabuleiro, (4,4), (6,5)))      # True
+    print(capturar_peca(tabuleiro, 4, 4, 6, 5))      # True
     mostrar_tabuleiro(tabuleiro)
-    
 
     # captura recusada não altera o tabuleiro
-    print(capturar_peca(tabuleiro, (7,0), (6,0)))      # False (peça branca em (6,0))
-    '''
+    print(capturar_peca(tabuleiro, 7, 0, 6, 0))      # False (peça branca em (6,0))
+"""
