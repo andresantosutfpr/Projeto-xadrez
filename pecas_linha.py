@@ -15,10 +15,10 @@ capturas
 from capturas import (movimento_rei, movimento_cavalo)
 __all__ = ["caminho_livre"]
 
-_PERMITIDOS = ["⬛", "⬜"]  #constante global, hash set seria uma melhor pratica
+_CASAS = ["⬛", "⬜"]  #constante global, hash set seria uma melhor pratica
 
-_brancas = ["♙","♖","♘","♗","♕","♔"]
-_pretas = ["♟","♜","♞","♝","♛","♚"]
+_BRANCAS = ["♙","♖","♘","♗","♕","♔"]
+_PRETAS = ["♟","♜","♞","♝","♛","♚"]
 
 def _movimento_torre(linha_origem : int, coluna_origem : int, linha_destino : int, coluna_destino : int, tabuleiro : list[list[str]]) -> bool:
     """Verifica se a torre mover da origem ao destino é um movimento válido.
@@ -49,19 +49,19 @@ def _movimento_torre(linha_origem : int, coluna_origem : int, linha_destino : in
         return False
     if moveu_esquerda:
         for elemento in tabuleiro[linha_destino][coluna_origem - 1:coluna_destino:-1]:
-            if elemento not in _PERMITIDOS:
+            if elemento not in _CASAS:
                 return False
     elif moveu_direita:
         for elemento in tabuleiro[linha_destino][coluna_origem + 1:coluna_destino:1]:
-            if elemento not in _PERMITIDOS:
+            if elemento not in _CASAS:
                 return False
     elif moveu_cima:
         for linha in tabuleiro[linha_origem - 1:linha_destino:-1]:
-            if linha[coluna_destino] not in _PERMITIDOS:
+            if linha[coluna_destino] not in _CASAS:
                 return False
     elif moveu_baixo:
         for linha in tabuleiro[linha_origem + 1:linha_destino:1]:
-            if linha[coluna_destino] not in _PERMITIDOS:
+            if linha[coluna_destino] not in _CASAS:
                 return False      
     return True
 
@@ -96,19 +96,19 @@ def _movimento_bispo(linha_origem : int, coluna_origem : int, linha_destino : in
     moveu_sudeste = linha_origem < linha_destino and coluna_origem < coluna_destino
     if moveu_noroeste:
         for i in range(1, dif_linha):
-            if tabuleiro[linha_origem - i][coluna_origem - i] not in _PERMITIDOS:
+            if tabuleiro[linha_origem - i][coluna_origem - i] not in _CASAS:
                 return False
     elif moveu_nordeste:
         for i in range(1, dif_linha):
-            if tabuleiro[linha_origem - i][coluna_origem + i] not in _PERMITIDOS:
+            if tabuleiro[linha_origem - i][coluna_origem + i] not in _CASAS:
                 return False
     elif moveu_sudoeste:
         for i in range(1, dif_linha):
-            if tabuleiro[linha_origem + i][coluna_origem - i] not in _PERMITIDOS:
+            if tabuleiro[linha_origem + i][coluna_origem - i] not in _CASAS:
                 return False
     elif moveu_sudeste:
         for i in range(1, dif_linha):
-            if tabuleiro[linha_origem + i][coluna_origem + i] not in _PERMITIDOS:
+            if tabuleiro[linha_origem + i][coluna_origem + i] not in _CASAS:
                 return False
     return True
 
@@ -193,18 +193,18 @@ def _movimento_peao(linha_origem : int, coluna_origem : int, linha_destino : int
     meio = tabuleiro[linha_origem + dif_linha // 2][coluna_origem]
     
     #Movimento
-    if peca in ["♙"] and dif_linha == 1 and dif_coluna == 0 and (destino in _PERMITIDOS):
+    if peca in ["♙"] and dif_linha == 1 and dif_coluna == 0 and (destino in _CASAS):
         return True
-    elif peca in ["♙"] and linha_origem == 1 and dif_linha == 2 and dif_coluna == 0 and (destino in _PERMITIDOS and meio in _PERMITIDOS):
+    elif peca in ["♙"] and linha_origem == 1 and dif_linha == 2 and dif_coluna == 0 and (destino in _CASAS and meio in _CASAS):
         return True
-    elif peca in ["♟"] and dif_linha == -1 and dif_coluna == 0 and (destino in _PERMITIDOS):
+    elif peca in ["♟"] and dif_linha == -1 and dif_coluna == 0 and (destino in _CASAS):
         return True
-    elif peca in ["♟"] and linha_origem == 6 and dif_linha == -2 and dif_coluna == 0 and (destino in _PERMITIDOS and meio in _PERMITIDOS):
+    elif peca in ["♟"] and linha_origem == 6 and dif_linha == -2 and dif_coluna == 0 and (destino in _CASAS and meio in _CASAS):
         return True
     #Captura
-    elif peca in ["♙"] and dif_linha == 1 and dif_coluna == 1 and (destino in _pretas):
+    elif peca in ["♙"] and dif_linha == 1 and dif_coluna == 1 and (destino in _PRETAS):
         return True
-    elif peca in ["♟"] and dif_linha == -1 and dif_coluna == 1 and (destino in _brancas):
+    elif peca in ["♟"] and dif_linha == -1 and dif_coluna == 1 and (destino in _BRANCAS):
         return True
     else:
         return False
