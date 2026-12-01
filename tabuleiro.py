@@ -20,7 +20,7 @@ See Also
     mover_peca: Move uma peça de uma casa para outra.
 """
 
-from pecas_linha import caminho_livre
+from pecas_linha import (caminho_livre, _CASAS)
 from turno import (controlar_turno, trocar_turno)
 from capturas import mesma_cor
 __all__ = ["criar_tabuleiro", "mostrar_tabuleiro", "reiniciar_jogo", "mover_peca", "posicao_valida"]
@@ -41,10 +41,10 @@ def criar_tabuleiro() -> list[list[str]]:
     tabuleiro = [
         ["♖", "♘", "♗", "♕", "♔", "♗", "♘", "♖"],
         ["♙", "♙", "♙", "♙", "♙", "♙", "♙", "♙"],
-        ["⬜", "⬛", "⬜", "⬛", "⬜", "⬛", "⬜", "⬛"],
         ["⬛", "⬜", "⬛", "⬜", "⬛", "⬜", "⬛", "⬜"],
         ["⬜", "⬛", "⬜", "⬛", "⬜", "⬛", "⬜", "⬛"],
         ["⬛", "⬜", "⬛", "⬜", "⬛", "⬜", "⬛", "⬜"],
+        ["⬜", "⬛", "⬜", "⬛", "⬜", "⬛", "⬜", "⬛"],
         ["♟", "♟", "♟", "♟", "♟", "♟", "♟", "♟"],
         ["♜", "♞", "♝", "♛", "♚", "♝", "♞", "♜"]
     ]
@@ -72,10 +72,10 @@ def mostrar_tabuleiro(tabuleiro: list[list[str]]) -> None:
     for linha in range(8, 0, -1):
         print(f"{linha}|  ", end="")
 
-        for coluna in range(1, 9):
-            casa = tabuleiro[linha - 1][coluna - 1]
+        for coluna in range(8):
+            casa = tabuleiro[linha - 1][coluna]
 
-            if casa == "⬜" or casa == "⬛":
+            if casa in _CASAS:
                 print(f"{casa} ", end="")
             else:
                 print(f"{casa}  ", end="")
@@ -206,18 +206,18 @@ def mover_peca(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: int
         print("Posição de destino inválida!")
         return False
 
-    if not controlar_turno(tabuleiro, linha_origem - 1, coluna_origem - 1, turno):
-        print(f"Não é a vez das peças {trocar_turno(turno)}!")
-        return False
-
     if linha_origem == linha_destino and coluna_origem == coluna_destino:
         print("Origem e destino são a mesma casa!")
+        return False
+
+    if not controlar_turno(tabuleiro, linha_origem - 1, coluna_origem - 1, turno):
+        print(f"Não é a vez das peças {trocar_turno(turno)}!")
         return False
 
     peca = tabuleiro[linha_origem - 1][coluna_origem - 1]
     alvo = tabuleiro[linha_destino - 1][coluna_destino - 1]
 
-    if peca == "⬜" or peca == "⬛":
+    if peca in _CASAS:
         print("Não há peça na posição de origem!")
         return False
 
@@ -231,7 +231,7 @@ def mover_peca(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: int
     
     peca_capturada = tabuleiro[linha_destino - 1][coluna_destino - 1]
 
-    tabuleiro[linha_origem - 1][coluna_origem - 1] = "⬜" if (linha_origem + coluna_origem) % 2 == 0 else "⬛"
+    tabuleiro[linha_origem - 1][coluna_origem - 1] = "⬛" if (linha_origem + coluna_origem) % 2 == 0 else "⬜"
     tabuleiro[linha_destino - 1][coluna_destino - 1] = peca
 
     print("Peça movida com sucesso!")
@@ -282,4 +282,6 @@ def mover_peca(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: int
 # Programa principal
 if __name__ == "__main__":
     tabuleiro = criar_tabuleiro()
+    mostrar_tabuleiro(tabuleiro)
+    mover_peca(tabuleiro, 1,2,3,1)
     mostrar_tabuleiro(tabuleiro)
