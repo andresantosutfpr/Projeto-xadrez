@@ -228,16 +228,16 @@ def movimento_rei(tabuleiro, origem, destino, b_roque_c_l=(False, False), p_roqu
 
     # // parte luiz inicio //
     # roque
-    elif dif_linha == 0 and _movimento_torre(origem[0], origem[1], destino[0], destino[1], tabuleiro):
+    elif dif_linha == 0:
         if origem[0] == 0: #brancas, roque curto e longo
-            if origem[1] - destino[1] == -2 and b_roque_c_l[0]:
+            if origem[1] - destino[1] == -2 and b_roque_c_l[0] and _movimento_torre(origem[0], origem[1], destino[0], destino[1] + 1, tabuleiro):
                 return True
-            elif origem[1] - destino[1] == 2 and b_roque_c_l[1]:
+            elif origem[1] - destino[1] == 2 and b_roque_c_l[1] and _movimento_torre(origem[0], origem[1], destino[0], destino[1] - 2, tabuleiro):
                 return True
         elif origem[0] == 7: #pretas, roque curto e longo
-            if origem[1] - destino[1] == -2 and p_roque_c_l[0]:
+            if origem[1] - destino[1] == -2 and p_roque_c_l[0] and _movimento_torre(origem[0], origem[1], destino[0], destino[1] + 1, tabuleiro):
                 return True
-            elif origem[1] - destino[1] == 2 and p_roque_c_l[1]:
+            elif origem[1] - destino[1] == 2 and p_roque_c_l[1] and _movimento_torre(origem[0], origem[1], destino[0], destino[1] - 2, tabuleiro):
                 return True
     # // parte luiz fim //
     return False
