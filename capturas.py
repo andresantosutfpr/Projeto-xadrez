@@ -160,7 +160,7 @@ def capturar_peca(tabuleiro, origem, destino):
     linha_destino, coluna_destino = destino
 
     peca = tabuleiro[linha_origem][coluna_origem]
-    casa_origem = "⬜" if (linha_origem + coluna_origem) % 2 == 0 else "⬛"
+    casa_origem = "⬛" if (linha_origem + coluna_origem) % 2 == 0 else "⬜"
 
     tabuleiro[linha_destino][coluna_destino] = peca
     tabuleiro[linha_origem][coluna_origem] = casa_origem
