@@ -11,7 +11,7 @@ verificações passaram e quais falharam.
 
 from tabuleiro import criar_tabuleiro, posicao_valida
 from pecas_linha import caminho_livre
-from capturas import movimento_rei, movimento_cavalo, mesma_cor, captura_permitida, capturar_peca
+from capturas import mesma_cor, captura_permitida, capturar_peca
 from turno import controlar_turno, trocar_turno
 
 
@@ -106,12 +106,14 @@ def testar_dama(resultados):
 
 def testar_cavalo(resultados):
     print("\nCavalo")
-    verificar(resultados, "move em L (2 linhas, 1 coluna)", movimento_cavalo((4, 4), (6, 5)), True)
-    verificar(resultados, "move em L (1 linha, 2 colunas)", movimento_cavalo((4, 4), (5, 6)), True)
-    verificar(resultados, "move em L para cima", movimento_cavalo((4, 4), (2, 3)), True)
-    verificar(resultados, "não fica parado", movimento_cavalo((4, 4), (4, 4)), False)
-    verificar(resultados, "não move uma casa", movimento_cavalo((4, 4), (4, 5)), False)
-    verificar(resultados, "não move na diagonal", movimento_cavalo((4, 4), (6, 6)), False)
+    t = tabuleiro_vazio()
+    t[4][4] = "♘"
+    verificar(resultados, "move em L (2 linhas, 1 coluna)", valido(4, 4, 6, 5, "♘", t), True)
+    verificar(resultados, "move em L (1 linha, 2 colunas)", valido(4, 4, 5, 6, "♘", t), True)
+    verificar(resultados, "move em L para cima", valido(4, 4, 2, 3, "♘", t), True)
+    verificar(resultados, "não fica parado", valido(4, 4, 4, 4, "♘", t), False)
+    verificar(resultados, "não move uma casa", valido(4, 4, 4, 5, "♘", t), False)
+    verificar(resultados, "não move na diagonal", valido(4, 4, 6, 6, "♘", t), False)
 
     # No tabuleiro inicial o cavalo está cercado de peças e mesmo assim pode sair.
     t = criar_tabuleiro()
@@ -121,12 +123,14 @@ def testar_cavalo(resultados):
 
 def testar_rei(resultados):
     print("\nRei")
+    t = tabuleiro_vazio()
+    t[4][4] = "♔"
     destinos = [(5, 5), (5, 4), (4, 5), (3, 3), (3, 4), (4, 3)]
     for destino in destinos:
-        verificar(resultados, f"move uma casa para {destino}", movimento_rei((4, 4), destino), True)
-    verificar(resultados, "não fica parado", movimento_rei((4, 4), (4, 4)), False)
-    verificar(resultados, "não move duas casas", movimento_rei((4, 4), (6, 4)), False)
-    verificar(resultados, "não move duas casas na diagonal", movimento_rei((4, 4), (6, 6)), False)
+        verificar(resultados, f"move uma casa para {destino}", valido(4, 4, destino[0], destino[1], "♔", t), True)
+    verificar(resultados, "não fica parado", valido(4, 4, 4, 4, "♔", t), False)
+    verificar(resultados, "não move duas casas", valido(4, 4, 6, 4, "♔", t), False)
+    verificar(resultados, "não move duas casas na diagonal", valido(4, 4, 6, 6, "♔", t), False)
 
     t = tabuleiro_vazio()
     t[4][4] = "♔"
