@@ -76,7 +76,7 @@ def _dentro_do_tabuleiro(posicao):
     """
     Verifica se uma posição está dentro do tabuleiro 8x8 (uso interno).
     Faz a mesma checagem do posicao_valida() do tabuleiro.py, mas sem
-    importá-lo (veja a nota no topo do arquivo).
+    importá-lo.
 
     Parâmetros:
         posicao (tuple): (linha, coluna)
