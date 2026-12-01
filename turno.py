@@ -50,7 +50,7 @@ def controlar_turno(tabuleiro : list[list[str]],linha_origem : int, coluna_orige
         else:
             return False
     else:
-        return True
+        return False
       
 def trocar_turno(turno : str) -> str:
     """Devolve o turno do jogador seguinte.
