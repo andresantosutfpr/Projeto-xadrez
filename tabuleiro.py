@@ -20,10 +20,11 @@ See Also
     mover_peca: Move uma peça de uma casa para outra.
 """
 
-from pecas_linha import (caminho_livre, _CASAS)
+from pecas_linha import caminho_livre
 from turno import (controlar_turno, trocar_turno)
 from capturas import mesma_cor
 __all__ = ["criar_tabuleiro", "mostrar_tabuleiro", "reiniciar_jogo", "mover_peca", "posicao_valida"]
+_CASAS = ["⬛", "⬜"]
 turno = "brancas"
 jogo_ativo = True
 b_roque_c_l = [True, True] #roque curto e longo das brancas
@@ -231,9 +232,18 @@ def mover_peca(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: int
     
     peca_capturada = tabuleiro[linha_destino - 1][coluna_destino - 1]
 
+
     tabuleiro[linha_origem - 1][coluna_origem - 1] = "⬛" if (linha_origem + coluna_origem) % 2 == 0 else "⬜"
     tabuleiro[linha_destino - 1][coluna_destino - 1] = peca
 
+    # Caso tenha sido roque realiza ele
+    roque = peca in ["♔", "♚"] and abs(coluna_destino - coluna_origem) == 2
+
+    if roque:
+        if coluna_destino > coluna_origem:
+            tabuleiro[linha_origem - 1][6] = "♜" if peca == "♚" else "♖"
+        else:
+            tabuleiro[linha_origem - 1][1] = "♜" if peca == "♚" else "♖"
     print("Peça movida com sucesso!")
 
     # Verifica estado do jogo
