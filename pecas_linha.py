@@ -2,7 +2,8 @@
 
 Notes
 -----
-Esse modulo foi criado pelo Luiz Gustavo(Github: Surslide), exceto a função do movimento do peão que foi criado pelo André 
+Esse modulo foi criado em maior parte pelo Luiz Gustavo(Github: Surslide), exceto a função do movimento do peão que foi criado pelo André 
+e as funções de movimento do cavalo e do rei que foram criadas pelo Danilo.
 O código prioriza legibilidade em vez de otimização, devido à natureza do projeto que não processa muitos dados.
 
 See Also
@@ -10,9 +11,8 @@ See Also
 tabuleiro
     Módulo criado por Yuki, responsável pela execução do jogo de xadrez.
 capturas
-    Módulo criado por Danilo, responsável pela validação do movimento do rei e do cavalo.
+    Módulo criado por Danilo, responsável pelo sistema de capturas.
 """
-from capturas import (movimento_rei, movimento_cavalo)
 __all__ = ["caminho_livre"]
 
 _CASAS = ["⬛", "⬜"]  #constante global, hash set seria uma melhor pratica
@@ -211,6 +211,53 @@ def _movimento_peao(linha_origem : int, coluna_origem : int, linha_destino : int
     
 """/////////////////////////////////////////////////////// FIM da Parte do André ///////////////////////////////////////////////////////"""
 
+
+"""/////////////////////////////////////////////////////// Parte do Danilo (Rei e Cavalo) ///////////////////////////////////////////////////////"""
+def movimento_rei(tabuleiro, origem, destino, b_roque_c_l=(False, False), p_roque_c_l=(False, False)): 
+    """
+    Verifica se o movimento do rei se válido.
+    Parämetros: tabuleiro (list), origem (tuple), destino (tuple), b_roque_c_l (list), p_roque_c_l (list)
+    retorna: bool
+    """
+    # movimento normal
+    dif_linha = abs(destino[0] - origem[0])
+    dif_coluna = abs(destino[1] - origem[1])
+
+    if dif_linha <= 1 and dif_coluna <= 1 and origem != destino:
+       return True
+
+    # // parte luiz inicio //
+    # roque
+    elif dif_linha == 0 and _movimento_torre(origem[0], origem[1], destino[0], destino[1], tabuleiro):
+        if origem[0] == 0: #brancas, roque curto e longo
+            if origem[1] - destino[1] == -2 and b_roque_c_l[0]:
+                return True
+            elif origem[1] - destino[1] == 2 and b_roque_c_l[1]:
+                return True
+        elif origem[0] == 7: #pretas, roque curto e longo
+            if origem[1] - destino[1] == -2 and p_roque_c_l[0]:
+                return True
+            elif origem[1] - destino[1] == 2 and p_roque_c_l[1]:
+                return True
+    # // parte luiz fim //
+    return False
+
+
+def movimento_cavalo(origem, destino):
+    """
+    Verifica se o movimento do cavalo é válido.
+    Parâmetros: origem (tuple), destino (tuple)
+    Retorna: bool
+    """
+    dif_linha = abs(destino[0] - origem[0])
+    dif_coluna = abs(destino[1] - origem[1])
+
+    if (dif_linha == 2 and dif_coluna == 1) or (dif_linha == 1 and dif_coluna == 2):
+        return True
+    else:
+        return False
+    
+"""/////////////////////////////////////////////////////// FIM da Parte do Danilo ///////////////////////////////////////////////////////"""
 def caminho_livre(linha_origem : int, coluna_origem : int, linha_destino : int, coluna_destino : int, peca : str, tabuleiro : list[list[str]], b_roque_c_l : list[bool], p_roque_c_l : list[bool]) -> bool:
     """Verifica se a peça mover da origem ao destino é um movimento válido.
     
@@ -249,7 +296,11 @@ def caminho_livre(linha_origem : int, coluna_origem : int, linha_destino : int, 
     _movimento_dama
         Verifica se a dama mover da origem ao destino é um movimento válido.
     _movimento_peao
-            Verifica se o peao mover da origem ao destino é um movimento válido.
+        Verifica se o peao mover da origem ao destino é um movimento válido.
+    movimento_cavalo
+        Verifica se o movimento do cavalo é válido.
+    movimento_rei
+        Verifica se o movimento do rei é válido.
     """
     if peca in ["♜", "♖"]:
         return _movimento_torre(linha_origem, coluna_origem, linha_destino, coluna_destino, tabuleiro)
@@ -258,9 +309,9 @@ def caminho_livre(linha_origem : int, coluna_origem : int, linha_destino : int, 
     elif peca in ["♛", "♕"]:
         return _movimento_dama(linha_origem, coluna_origem, linha_destino, coluna_destino, tabuleiro)
     elif peca in ["♞", "♘"]:
-        return movimento_cavalo([linha_origem, coluna_origem], [linha_destino, coluna_destino])
+        return movimento_cavalo((linha_origem, coluna_origem), (linha_destino, coluna_destino))
     elif peca in ["♚", "♔"]:
-        return movimento_rei([linha_origem, coluna_origem], [linha_destino, coluna_destino], b_roque_c_l, p_roque_c_l)
+        return movimento_rei(tabuleiro, (linha_origem, coluna_origem), (linha_destino, coluna_destino), b_roque_c_l, p_roque_c_l)
     elif peca in ["♟", "♙"]:
         return _movimento_peao(linha_origem, coluna_origem, linha_destino, coluna_destino, peca, tabuleiro)
     return False
