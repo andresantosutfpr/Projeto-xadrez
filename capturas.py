@@ -1,5 +1,5 @@
 """
-Módulo do Integrante 3: peças especiais (rei e cavalo) e sistema de capturas.
+Módulo do Integrante 3(Danilo Nascimento): peças especiais (rei e cavalo) e sistema de capturas.
 
 Funções: movimento_rei, movimento_cavalo, mesma_cor,
          captura_permitida, capturar_peca
