@@ -239,14 +239,14 @@ def mover_peca(tabuleiro: list[list[str]], linha_origem: int, coluna_origem: int
     # Caso tenha sido roque realiza ele
     roque = peca in ["♔", "♚"] and abs(coluna_destino - coluna_origem) == 2
 
-    if roque:
-        if coluna_destino > coluna_origem:
+    if roque: #curto e longo
+        if coluna_destino > coluna_origem: 
             tabuleiro[linha_origem - 1][5] = "♜" if peca == "♚" else "♖"
-            tabuleiro[linha_origem - 1][7] = "⬛" if (linha_origem + coluna_origem) % 2 == 0 else "⬜"
+            tabuleiro[linha_origem - 1][7] = "⬛" if (linha_origem - 1 + 7) % 2 == 0 else "⬜"
         else:
-            tabuleiro[linha_origem - 1][1] = "♜" if peca == "♚" else "♖"
-            tabuleiro[linha_origem - 1][0] = "⬛" if (linha_origem + coluna_origem) % 2 == 0 else "⬜"
-            
+            tabuleiro[linha_origem - 1][3] = "♜" if peca == "♚" else "♖"
+            tabuleiro[linha_origem - 1][0] = "⬛" if (linha_origem - 1 + 0) % 2 == 0 else "⬜"
+
     print("Peça movida com sucesso!")
 
     # Verifica estado do jogo
