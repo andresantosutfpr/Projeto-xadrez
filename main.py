@@ -1,147 +1,112 @@
-"""Módulo responsável pela execução da partida simulada de xadrez.
+"""Arquivo principal do Projeto Xadrez (main.py).
 
-Realiza a criação do tabuleiro, a execução de uma sequência de jogadas
-predefinidas, a alternância de turnos e a identificação do encerramento
-da partida quando um dos reis é capturado.
-
-Notes
------
-As jogadas são armazenadas em uma lista contendo a posição de origem,
-a posição de destino e uma descrição do movimento.
-
-O módulo utiliza as funções de outros módulos para controlar o tabuleiro,
-validar os movimentos e alternar os turnos.
-
-See Also
---------
-tabuleiro
-    Módulo responsável pela criação, exibição e movimentação das peças.
-turno
-    Módulo responsável pelo controle e alternância dos turnos.
+Apenas importa e coordena as funções já existentes nos módulos do projeto
+(`tabuleiro.py`, `turno.py`, `pecas_linha.py` e `capturas.py`), sem reescrever
+a lógica das regras de xadrez.
 """
-import sys
-sys.stdout.reconfigure(encoding='utf-8') #Utilizado para puxar o encoding das peças e exibilas
 
-from tabuleiro import criar_tabuleiro, mostrar_tabuleiro, mover_peca, finalizar_jogo
+import tabuleiro as tab
+from tabuleiro import (criar_tabuleiro, mostrar_tabuleiro, mover_peca, reiniciar_jogo, finalizar_jogo)
 from turno import trocar_turno
 
-def nome_casa(posicao):
-    """Converte a notação de uma casa de xadrez para linha e coluna.
+def _interpretar_casa(texto: str) -> tuple[int, int] | None:
+    """Converte notação simples (ex.: 'e2') para (linha, coluna) de 1 a 8."""
+    
+    texto = texto.strip().lower()
+    if len(texto) == 2 and texto[0] in "abcdefgh" and texto[1] in "12345678":
+        coluna = ord(texto[0]) - ord("a") + 1
+        linha = int(texto[1])
+        return linha, coluna
+    return None
 
-    Parameters
-    ----------
-    posicao : str
-        Posição no formato de notação do xadrez, exemplo: "e2".
 
-    Returns
-    -------
-    tuple[int, int]
-        Retorna uma tupla contendo a linha e a coluna da posição,
-        ambas com valores de 1 a 8.
+def _interpretar_jogada(entrada: str) -> tuple[int, int, int, int] | None:
+    """Lê uma jogada no formato 'linha_o col_o linha_d col_d' (1 a 8) ou 'e2 e4'."""
 
-    Examples
-    --------
-    >>> nome_casa("e2")
-    (2, 5)
-    """
-    colunas = "abcdefgh"
-    return int(posicao[1]), colunas.index(posicao[0]) + 1
-  
-def main():
-    def main():
-        """Executa uma partida simulada de xadrez.
+    partes = entrada.strip().split()
 
-        Cria o tabuleiro inicial e executa as jogadas armazenadas na lista,
-        verificando se cada movimento é válido e realizando as capturas
-        quando necessário.
+    if len(partes) == 4:
+        try:
+            l_o, c_o, l_d, c_d = (int(p) for p in partes)
+            return l_o, c_o, l_d, c_d
+        except ValueError:
+            return None
 
-        Durante a partida, alterna os turnos após cada jogada válida,
-        mantém o turno quando uma jogada é inválida e encerra a simulação
-        quando um dos reis é capturado.
+    if len(partes) == 2:
+        origem = _interpretar_casa(partes[0])
+        destino = _interpretar_casa(partes[1])
+        if origem is not None and destino is not None:
+            return origem[0], origem[1], destino[0], destino[1]
 
-        Returns
-        -------
-        None
-            Não retorna nenhum valor. A função exibe as jogadas,
-            mensagens e o estado do tabuleiro no terminal.
+    return None
 
-        See Also
-        --------
-        nome_casa
-            Converte a notação de uma casa de xadrez para linha e coluna.
-        criar_tabuleiro
-            Cria o tabuleiro na posição inicial.
-        mostrar_tabuleiro
-            Exibe o tabuleiro no terminal.
-        mover_peca
-            Realiza e valida a movimentação das peças.
-        trocar_turno
-            Alterna o turno entre as peças brancas e pretas.
-        """
+
+def _mostrar_ajuda() -> None:
+    """Exibe legenda das peças e instruções de entrada."""
+
+    print("\n--- AJUDA ---")
+    print("Brancas (linhas 1 e 2): ♙ Peão | ♖ Torre | ♘ Cavalo | ♗ Bispo | ♕ Dama | ♔ Rei")
+    print("Pretas  (linhas 7 e 8): ♟ Peão | ♜ Torre | ♞ Cavalo | ♝ Bispo | ♛ Dama | ♚ Rei")
+    print("Colunas: 1=a, 2=b, 3=c, 4=d, 5=e, 6=f, 7=g, 8=h")
+    print("\nComo jogar:")
+    print("  • 4 números (linha_origem col_origem linha_destino col_destino): ex. 2 5 4 5")
+    print("  • Notação de casas (origem destino): ex. e2 e4")
+    print("  • Roque: mova o rei duas casas na direção da torre (ex.: 1 5 1 7 ou e1 g1)")
+    print("\nComandos: ajuda | reiniciar | desistir | sair")
+    print("-------------\n")
+
+
+def jogar_partida() -> None:
+    """Executa uma partida interativa usando as funções de tabuleiro.py e turno.py."""
+
     tabuleiro = criar_tabuleiro()
-    turno = "brancas"
-    
-    # Cada jogada: (origem, destino, descrição)
-    jogadas = [
-        ("e2", "e4", "Peão avança duas casas"), #Jogada do peão(avanço de 2 casa)
-        ("b8", "c6", "Cavalo pula para c6"), #Jogada do cavalo
-        ("f1", "b5", "Bispo avança a diagonal para b5"), #Jogada do bispo
-        ("e7", "e6", "Peão avança uma casa"), #Jogada do peão(avanço de 1 casa)
-        ("b5", "c6", "Bispo captura o cavalo de c6"), #Jogada de captura
-        ("a8", "a6", "Torre de a8 tenta atraveças o peão de a5"), #Jogada invalida de obstrução
-        ("f8", "c5", "Bispo avança a diagonal para c5"),
-        ("c6", "d7", "Bispo captura o peão de d7"),
-        ("d8", "d7", "Dama captura o bispo em d7"),#Jogada da Dama
-        ("h2", "h4", "Peão avança duas casas"),
-        ("c5", "f2", "Bispo captura o peão de f2"),
-        ("e1", "f2", "Rei captura o bispo de f2"),#Jogada do Rei
-        ("d7", "c7", "Dama tenta ir para c7, uma casa com peça da mesma cor"),#Movimento invalido
-        ("g8","f6","Cavalo pula para c6"), 
-        ("d1","f1","Dama vai para f1"),
-        ("e8","g8","Rei faz roque pequeno"),#Movimento de roque
-        ("b1","a3","Cavalo pula para a3"),
-        ("d7", "d4", "Dama avança para d4"),
-        ("h1", "h3", "Torre avança para h3"),#Movimento da Torre 
-        ("d4", "f2", "Dama captura o rei"),
-    ]
-    
-    
-    print("=" * 10 + " Partida Simulada " + "=" * 10)
-    print("Tabuleiro inicial: ")
+    reiniciar_jogo(tabuleiro)
+    _mostrar_ajuda()
     mostrar_tabuleiro(tabuleiro)
-    
-    for origem, destino, descricao in jogadas:
-        linha_origem, coluna_origem = nome_casa(origem)
-        linha_destino, coluna_destino = nome_casa(destino)
-        
-        print("-" * 30)
-        print(f"vez das {turno}:{descricao}.")
-        print(f"jogada: {nome_casa(origem)} para {nome_casa(destino)}.")
-        
-        # Guarda o que há no destino antes da jogada, para saber se foi uma captura
-        casa_destino = tabuleiro[linha_destino - 1][coluna_destino - 1]
-        
-        if mover_peca(tabuleiro, linha_origem, coluna_origem, linha_destino, coluna_destino):
-            if casa_destino not in ["⬛", "⬜"]:
-                print(f"peça capturada: {casa_destino}.")
-                
-            if casa_destino in ["♚", "♔"]:
+
+    while True:
+        if not tab.jogo_ativo:
+            try:
+                resp = input("Deseja jogar novamente? (s/n): ").strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                print("\nVoltando ao menu...")
+                return
+            if resp == "s":
+                reiniciar_jogo(tabuleiro)
                 mostrar_tabuleiro(tabuleiro)
-                break
-            
-            turno = trocar_turno(turno)
-            print(f"Turno Trocado, agora é a vez das: {turno}.")
+                continue
+            return
+
+        print(f"Vez das {tab.turno}.")
+        try:
+            entrada = input("Jogada (ex: 2 5 4 5 ou e2 e4 | ajuda / reiniciar / desistir / sair): ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nPartida interrompida.")
+            return
+
+        cmd = entrada.lower()
+        if cmd == "sair":
+            return
+        elif cmd == "ajuda":
+            _mostrar_ajuda()
+            continue
+        elif cmd == "reiniciar":
+            reiniciar_jogo(tabuleiro)
+            mostrar_tabuleiro(tabuleiro)
+            continue
+        elif cmd == "desistir":
+            finalizar_jogo(trocar_turno(tab.turno))
+            continue
+
+        jogada = _interpretar_jogada(entrada)
+        if jogada is None:
+            print("Entrada inválida! Use 'linha_o col_o linha_d col_d' (ex: 2 5 4 5) ou 'e2 e4'.")
+            continue
+
+        l_o, c_o, l_d, c_d = jogada
+        if mover_peca(tabuleiro, l_o, c_o, l_d, c_d):
             mostrar_tabuleiro(tabuleiro)
 
-        else:
-            print(f"Jogada Invalida. Continua a vez das {turno}.")
-    
-    print("=" * 30)
-    print("=" * 10 + " FIM da Partida Simulada " + "=" * 10)
-    print(f"Tabuleiro final:")
-    mostrar_tabuleiro(tabuleiro)
 
-    
 if __name__ == "__main__":
-    main()
-            
+    jogar_partida()
